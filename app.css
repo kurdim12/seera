@@ -507,8 +507,7 @@ details.inline summary { cursor: pointer; color: var(--maroon); font-size: 14px;
 /* ---------- Landing ---------- */
 .l-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 440px; border-bottom: var(--border); }
 .hero-art { position: relative; overflow: hidden; }
-.hero-art img, .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: right center; -webkit-mask-image: linear-gradient(to right, transparent 0, var(--ink) 12%); mask-image: linear-gradient(to right, transparent 0, var(--ink) 12%); }
-.hero-art svg text, .band-art svg text { font-family: var(--font-ui); }
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; -webkit-mask-image: linear-gradient(to right, transparent 0, var(--ink) 12%); mask-image: linear-gradient(to right, transparent 0, var(--ink) 12%); }
 .hero-copy { padding: 56px 48px 44px; display: flex; flex-direction: column; justify-content: center; max-width: 720px; }
 .hero-kicker { display: flex; align-items: center; gap: 18px; margin: 0 0 14px; font-size: 18px; font-weight: 500; }
 .hero-kicker .rule { display: block; width: 150px; height: 2px; background: var(--maroon); }
@@ -541,7 +540,6 @@ button.feat:hover h2 { color: var(--maroon); }
 .band { max-width: 1280px; margin: 0 auto 48px; padding: 0 24px; }
 .band-in { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) minmax(0, 1.1fr); align-items: stretch; background: var(--surface); border: var(--border); border-radius: 18px; overflow: hidden; min-height: 230px; }
 .band-art { position: relative; overflow: hidden; }
-.band-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .band-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; -webkit-mask-image: linear-gradient(to right, transparent 0, var(--ink) 45%); mask-image: linear-gradient(to right, transparent 0, var(--ink) 45%); }
 .band-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: 24px 8px; }
 .bs { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px 10px; border-inline-start: var(--border); }
@@ -551,7 +549,6 @@ button.feat:hover h2 { color: var(--maroon); }
 .bs small { font-size: 13px; color: var(--muted); }
 .band-cta { position: relative; background: var(--maroon); color: var(--on-maroon); overflow: hidden; display: flex; align-items: center; }
 .band-col { position: absolute; inset-inline-end: -16px; bottom: -6px; height: 86%; width: auto; pointer-events: none; }
-svg.band-col { width: 40%; height: 92%; }
 .band-copy { position: relative; padding: 26px 30px; padding-inline-end: 190px; }
 .bc-k { margin: 0 0 4px; font-size: 15px; opacity: .78; }
 .bc-h { margin: 0 0 6px; font-size: 30px; font-weight: var(--display-weight); line-height: 1.3; }
@@ -678,5 +675,3 @@ svg.band-col { width: 40%; height: 92%; }
   .art-grid { grid-template-columns: minmax(0, 1fr); }
   .art-side { position: static; }
 }
-
-.hero-art svg text.law { font-family: var(--font-law); }

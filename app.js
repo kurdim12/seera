@@ -455,58 +455,6 @@
     else if (t && t.startsWith("article:")) go("article", t.split(":")[1]);
   }
 
-  // Original illustrations (inline SVG, brand tokens only): versions of one article, a real diff, a timeline.
-  function heroArt(f, t) {
-    const line = (x, y, w, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="var(--line)" opacity="${o}"/>`;
-    // a version of the article: a card with a folder tab carrying its year (tabs staggered so every year stays visible)
-    const card = (x, y, r, tabX, label, hot, body) => `<g transform="translate(${x} ${y}) rotate(${r})">
-        <rect x="${tabX}" y="-28" width="74" height="40" rx="9" fill="${hot ? "var(--maroon)" : "var(--maroon-tint)"}" stroke="var(--line)" stroke-width="1.2"/>
-        <text x="${tabX + 37}" y="-8" text-anchor="middle" font-size="15" font-weight="700" fill="${hot ? "var(--on-maroon)" : "var(--maroon)"}">${label}</text>
-        <rect width="270" height="290" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-        ${body}</g>`;
-    const back = [40, 66, 92, 118, 144, 170].map((y, i) => line(26 + (i % 2) * 36, y, 218 - (i % 2) * 36, 0.75)).join("");
-    const front = `
-        <text x="246" y="46" text-anchor="end" font-size="17" font-weight="700" fill="var(--ink)">المادة (53)</text>
-        ${line(26, 66, 220)}
-        <rect x="104" y="86" width="142" height="28" rx="6" fill="var(--del-bg)"/>
-        <text x="175" y="105" text-anchor="middle" font-size="15" fill="var(--del-ink)" class="law">خمسين ديناراً</text>
-        <line x1="114" y1="100" x2="236" y2="100" stroke="var(--del-ink)" stroke-width="1.6"/>
-        <rect x="26" y="124" width="158" height="30" rx="6" fill="var(--ins-bg)"/>
-        <text x="105" y="145" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ins-ink)" class="law">خمسمائة دينار</text>
-        ${line(26, 170, 220)}${line(62, 192, 184)}
-        <rect x="26" y="212" width="220" height="28" rx="6" fill="var(--ins-bg)" opacity=".75"/>
-        ${line(96, 256, 150, 0.7)}`;
-    const years = [1996, 2001, 2006, 2010, 2019];
-    const tx = (y) => 610 - ((y - 1996) / (2019 - 1996)) * 470;
-    return `<svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" role="presentation">
-      <circle cx="430" cy="190" r="200" fill="var(--maroon-tint)" opacity=".55"/>
-      ${card(330, 46, 5, 186, "1996", false, back)}
-      ${card(298, 58, 1, 104, esc(String(f.year)), false, back)}
-      ${card(262, 72, -4, 22, esc(String(t.year)), true, front)}
-      <line x1="${tx(2019)}" y1="398" x2="${tx(1996)}" y2="398" stroke="var(--line)" stroke-width="2"/>
-      ${years.map((y) => `<circle cx="${tx(y)}" cy="398" r="${y === t.year ? 8 : 5}" fill="${y === t.year ? "var(--maroon)" : "var(--surface)"}" stroke="var(--maroon)" stroke-width="2"/>
-        <text x="${tx(y)}" y="426" text-anchor="middle" font-size="13" fill="var(--muted)">${y}</text>`).join("")}
-    </svg>`;
-  }
-  function bandArt() {
-    return `<svg viewBox="0 0 220 230" preserveAspectRatio="xMidYMid slice" role="presentation">
-      <rect width="220" height="230" fill="var(--tint)"/>
-      <g transform="translate(46 30) rotate(-6)">
-        <rect width="140" height="176" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-        ${[30, 52, 74, 118, 140].map((y, i) => `<rect x="18" y="${y}" width="${104 - (i % 2) * 26}" height="7" rx="3.5" fill="var(--line)"/>`).join("")}
-        <rect x="18" y="92" width="104" height="14" rx="4" fill="var(--ins-bg)"/>
-      </g>
-      <circle cx="132" cy="112" r="40" fill="none" stroke="var(--maroon)" stroke-width="7"/>
-      <line x1="160" y1="142" x2="196" y2="180" stroke="var(--maroon)" stroke-width="11" stroke-linecap="round"/>
-    </svg>`;
-  }
-  function bandDeco() {
-    return `<svg class="band-col" viewBox="0 0 160 220" role="presentation" aria-hidden="true">
-      ${[0, 1, 2].map((i) => `<rect x="${20 + i * 18}" y="${30 + i * 22}" width="110" height="150" rx="10" fill="none" stroke="var(--on-maroon)" stroke-opacity="${0.16 + i * 0.1}" stroke-width="2"/>`).join("")}
-      <path d="M50 140 h70 M50 158 h50" stroke="var(--on-maroon)" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
-    </svg>`;
-  }
-
   function renderHome() {
     const L = C.landing;
     const c = counts();
@@ -519,7 +467,7 @@
     ].filter(Boolean);
     $("#view-home").innerHTML = `
       <section class="l-hero">
-        <div class="hero-art" aria-hidden="true">${heroArt(f, t)}</div>
+        <div class="hero-art" aria-hidden="true"><img src="assets/hero.jpg" alt="" /></div>
         <div class="hero-copy">
           <p class="hero-kicker"><span>${esc(L.kicker)}</span><i class="rule"></i></p>
           <h1 class="hero-h">${esc(L.headline)} <em>${esc(C.name)}.</em></h1>
@@ -543,14 +491,14 @@
 
       <section class="band" aria-label="التجربة الأولية">
         <div class="band-in">
-          <div class="band-art" aria-hidden="true">${bandArt()}</div>
+          <div class="band-art" aria-hidden="true"><img src="assets/gazette.jpg" alt="" /></div>
           <div class="band-stats">
-            <div class="bs"><b>${c.modified}</b><span>تغيّرت جوهريًا</span><small>من أصل ${D.articles.length} مادة</small></div>
-            <div class="bs"><b>${c.editorial}</b><span>فروق تحريرية فقط</span></div>
+            <div class="bs"><b>${D.articles.length}</b><span>مادة تمت مقارنتها</span></div>
+            <div class="bs"><b>${c.modified + c.editorial}</b><span>مادة معدّلة</span><small>(${c.modified} جوهرية، ${c.editorial} تحريرية)</small></div>
             <div class="bs"><b>${c.same}</b><span>مادة لم تتغيّر</span></div>
           </div>
           <div class="band-cta">
-            ${bandDeco()}
+            <img class="band-col" src="assets/column.png" alt="" aria-hidden="true" />
             <div class="band-copy">
               <p class="bc-k">التجربة الأولية</p>
               <h2 class="bc-h">${esc(C.law.label)}</h2>
