@@ -1,0 +1,72 @@
+/* ==========================================================
+   BRAND LAYER — سيرة / Seera (approved palette)
+   Every color, font, radius and border lives here.
+   app.css and the slides use these variables only.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap");
+
+:root {
+  /* Core palette */
+  --ink: #2B1F16;            /* text */
+  --maroon: #5A2022;         /* brand accent: active nav, primary buttons, key numbers */
+  --cream: #F1E8DF;          /* page background */
+  --surface: #FBF6EF;        /* cards */
+  --line: #DDD0BE;           /* hairlines */
+  --night: #1E1D1C;          /* rare dark surfaces */
+
+  /* Derived neutrals (warm, from the palette) */
+  --muted: #6F6052;          /* secondary text, 5:1 on cream */
+  --faint: #8A7B6C;          /* tertiary text / deleted text */
+  --tint: #F5ECE1;           /* cream-tinted panels (plain-Arabic summary) */
+  --maroon-tint: #EFE2DA;    /* hover / selected backgrounds */
+  --on-maroon: #FBF6EF;      /* text on maroon */
+
+  /* Change status */
+  --st-substantive: #5A2022;
+  --st-editorial: #B9A48C;
+  --st-editorial-ink: #7A6650;   /* editorial as TEXT (the fill is too light for text) */
+  --st-same: #E3D7C8;
+  --st-added: #8A5A00;
+  --st-added-tint: #F2E6CF;
+  --st-repealed: #2B1F16;
+
+  /* Diff */
+  --ins-bg: #F3DE8A;         /* highlighter */
+  --ins-ink: #2B1F16;
+  --del-ink: #8A7B6C;
+  --del-bg: #E8DDD0;
+
+  /* Type */
+  --font-ui: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-law: "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --law-size: 17px;
+  --law-leading: 2;
+
+  --display-weight: 700;     /* landing headline only */
+
+  /* Shape: flat, hairlines only */
+  --radius-card: 14px;
+  --radius-ctl: 10px;
+  --border: 1px solid var(--line);
+  --focus: 2px solid var(--maroon);
+
+  /* ---- Aliases kept for slides/index.html (older variable names) ---- */
+  --bg: var(--cream);
+  --surface-2: var(--tint);
+  --accent: var(--maroon);
+  --accent-ink: var(--on-maroon);
+  --accent-soft: var(--maroon-tint);
+  --mod: var(--st-substantive);
+  --mod-bg: var(--maroon-tint);
+  --add: var(--st-added);
+  --add-bg: var(--st-added-tint);
+  --del: var(--st-repealed);
+  --del-bg: var(--st-same);
+  --same: var(--st-editorial-ink);
+  --same-bg: var(--tint);
+  --warn: var(--st-added);
+  --warn-bg: var(--st-added-tint);
+  --radius: var(--radius-card);
+  --radius-sm: var(--radius-ctl);
+  --shadow: none;
+}

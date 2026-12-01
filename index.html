@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سيرة | لكل مادة سيرة</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-view="home">
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="logo-link" href="#home" aria-label="سيرة — الصفحة الرئيسية">
+        <img class="logo" src="assets/logo-full.png" alt="سيرة" width="100" height="56" />
+      </a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+      <div class="hdr-end">
+        <button class="hdr-link" id="dashBtn"></button>
+        <button class="btn hdr-cta" id="hdrCta"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <main class="main" id="main" tabindex="-1">
+      <section id="view-home" class="view active"></section>
+      <section id="view-dashboard" class="view"></section>
+      <section id="view-laws" class="view"></section>
+      <section id="view-overview" class="view"></section>
+      <section id="view-article" class="view"></section>
+      <section id="view-diff" class="view"></section>
+      <section id="view-check" class="view"></section>
+      <section id="view-saved" class="view"></section>
+      <section id="view-sources" class="view"></section>
+    </main>
+  </div>
+
+  <footer class="foot"><p id="disclaimer"></p></footer>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="data/labor-law.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
